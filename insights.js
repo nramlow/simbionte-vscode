@@ -1,7 +1,7 @@
 // Camada de Padrões e Síntese do Simbionte — pura, sem I/O. Recebe o
 // snapshot que git-scan.js já produziu (nunca roda `git` aqui) mais
 // PROJECTS/RELATIONS de data.js, e devolve sinais/mensagens prontos.
-// Ver docs/superpowers/specs/2026-08-30-cerebro-matrioska-design.md
+// Ver docs/superpowers/specs/2026-08-30-cerebro-matrioska-design.md (pasta antiga; docs/plans e docs/specs são as atuais)
 
 const STALE_DAYS = 30; // mesmo threshold já usado em simbionte.html pro "parados há +30 dias"
 

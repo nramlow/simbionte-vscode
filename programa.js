@@ -2,7 +2,7 @@
 // seu worktree) somados pro anel do topo. A sessão dona do programa lista os
 // planos em <checkout principal>/.symbiont/programme.json (pedido da sessão
 // Governance Reconciliation, aprovado pelo Nik em 2026-11-12):
-//   { "name": "...", "subprojects": 8, "plans": ["docs/superpowers/plans/x.md", ...] }
+//   { "name": "...", "subprojects": 8, "plans": ["docs/plans/x.md", ...] }
 const fs = require('fs');
 const path = require('path');
 
