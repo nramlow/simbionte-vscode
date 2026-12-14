@@ -132,6 +132,17 @@ try {
   assert.strictEqual(s.atualizadoEm, '2026-11-13T05:00:00Z');
   assert.strictEqual(r.lista, undefined, 'sem subprojectStatus: nada novo no resultado');
 
+  // Negativos: plano-like fora das duas pastas não conta (docs/other/plans,
+  // plans/, docs/plans com outra extensão).
+  for (const neg of ['docs/other/plans/x.md', 'plans/x.md', 'docs/superpowers/other/x.md', 'docs/plans/x.txt']) {
+    const f = path.join(raiz, neg);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, '- [x] x\n');
+    fs.writeFileSync(path.join(raiz, '.symbiont', 'programme.json'), JSON.stringify({ name: 'N', plans: [neg] }));
+    const n = progressoPrograma(lerPrograma(raiz), raiz, progressoDoPlano);
+    assert.deepStrictEqual(n.passos, { feitos: 0, total: 0 }, neg + ': fora do padrão não soma');
+  }
+
   // Tudo concluído: atual null.
   fs.writeFileSync(path.join(raiz, '.symbiont', 'programme.json'), JSON.stringify({ name: 'Y', plans: [`${P}/shell.md`] }));
   assert.strictEqual(progressoPrograma(lerPrograma(raiz), raiz, progressoDoPlano).atual, null);

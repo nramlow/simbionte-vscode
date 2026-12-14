@@ -65,6 +65,14 @@ try {
   fs.writeFileSync(outro, '- [x] x\n');
   assert.strictEqual(progressoDoPlano(outro), null);
 
+  // Negativos que devem seguir fora do padrão mesmo com docs/plans aceito.
+  for (const rel of ['docs/other/plans/x.md', 'plans/x.md', 'docs/superpowers/other/x.md', 'docs/plans/x.txt']) {
+    const neg = path.join(tmpRoot, ...rel.split('/'));
+    fs.mkdirSync(path.dirname(neg), { recursive: true });
+    fs.writeFileSync(neg, '- [x] x\n');
+    assert.strictEqual(progressoDoPlano(neg), null, rel + ': fora do padrão -> ignora');
+  }
+
   console.log('OK: progressoDoPlano reflete o conteúdo do disco (git pull) sem depender do hook');
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
