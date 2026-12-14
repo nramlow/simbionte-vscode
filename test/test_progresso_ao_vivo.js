@@ -12,8 +12,11 @@ const os = require('os');
 // esta suíte em qualquer máquina, não só na do autor.
 const { progressoDoPlano } = require('../store.js');
 
+// Plano vive na pasta antiga (docs/superpowers/plans) ou em docs/plans.
+for (const pasta of ['docs/superpowers/plans', 'docs/plans']) {
+const seg = pasta.split('/');
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'simbionte-plano-'));
-const dir = path.join(tmpRoot, 'docs', 'superpowers', 'plans');
+const dir = path.join(tmpRoot, ...seg);
 fs.mkdirSync(dir, { recursive: true });
 const arquivo = path.join(dir, 'plano.md');
 
@@ -41,12 +44,12 @@ try {
   // main, enquanto o trabalho estava no worktree): vale a cópia do worktree.
   const { copiaMaisNovaDoPlano } = require('../store.js');
   const mainRepo = path.join(tmpRoot, 'repo');
-  const rel = path.join('docs', 'superpowers', 'plans', 'part2.md');
+  const rel = path.join(...seg, 'part2.md');
   fs.mkdirSync(path.join(mainRepo, '.git'), { recursive: true });
   const wt = path.join(mainRepo, '.worktrees', 'policy-model-2');
-  fs.mkdirSync(path.join(wt, 'docs', 'superpowers', 'plans'), { recursive: true });
+  fs.mkdirSync(path.join(wt, ...seg), { recursive: true });
   fs.writeFileSync(path.join(wt, '.git'), 'gitdir: x');
-  fs.mkdirSync(path.join(mainRepo, 'docs', 'superpowers', 'plans'), { recursive: true });
+  fs.mkdirSync(path.join(mainRepo, ...seg), { recursive: true });
   fs.writeFileSync(path.join(mainRepo, rel), '- [ ] a\n');
   fs.writeFileSync(path.join(wt, rel), '- [x] a\n');
   const T0 = Date.now() / 1000;
@@ -57,7 +60,7 @@ try {
   assert.strictEqual(copiaMaisNovaDoPlano(path.join(wt, rel)), path.join(wt, rel), 'citado dentro do worktree: fica');
   assert.strictEqual(copiaMaisNovaDoPlano(arquivo), arquivo, 'repo sem worktrees: fica');
 
-  // fora do padrão docs/superpowers/plans -> ignora
+  // fora do padrão (docs/superpowers/plans e docs/plans) -> ignora
   const outro = path.join(tmpRoot, 'nota.md');
   fs.writeFileSync(outro, '- [x] x\n');
   assert.strictEqual(progressoDoPlano(outro), null);
@@ -65,4 +68,5 @@ try {
   console.log('OK: progressoDoPlano reflete o conteúdo do disco (git pull) sem depender do hook');
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
+}
 }

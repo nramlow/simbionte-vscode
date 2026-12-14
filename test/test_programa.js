@@ -8,8 +8,9 @@ const path = require('path');
 const { lerPrograma, copiaMaisNova, progressoPrograma } = require('../programa.js');
 const { progressoDoPlano } = require('../store.js');
 
+// Plano vive na pasta antiga (docs/superpowers/plans) ou em docs/plans.
+for (const P of ['docs/superpowers/plans', 'docs/plans']) {
 const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'simbionte-programa-'));
-const P = 'docs/superpowers/plans';
 const escrever = (dir, nome, feitos, total, quando) => {
   const f = path.join(raiz, dir, P, nome);
   fs.mkdirSync(path.dirname(f), { recursive: true });
@@ -144,4 +145,5 @@ try {
   console.log('OK: progresso de programa (cópia mais nova, soma, sub-projetos, plano atual)');
 } finally {
   fs.rmSync(raiz, { recursive: true, force: true });
+}
 }

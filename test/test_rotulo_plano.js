@@ -8,8 +8,10 @@ const os = require('os');
 const path = require('path');
 const { progressoDoPlano } = require('../store.js');
 
+// Plano vive na pasta antiga (docs/superpowers/plans) ou em docs/plans.
+for (const pasta of ['docs/superpowers/plans', 'docs/plans']) {
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'simbionte-rotulo-'));
-const planos = path.join(dir, 'docs', 'superpowers', 'plans');
+const planos = path.join(dir, ...pasta.split('/'));
 fs.mkdirSync(planos, { recursive: true });
 const rotulo = (nome, texto) => {
   const f = path.join(planos, nome);
@@ -59,4 +61,5 @@ try {
   console.log('OK: rótulo do plano leva Phase/Task (título em bloco de código não conta)');
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
+}
 }

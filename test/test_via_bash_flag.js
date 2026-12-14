@@ -45,7 +45,8 @@ try {
   // descrição de um PR num arquivo de rascunho CITAVA o plano; a contagem
   // tinha mudado por Edits que o hook não viu, e a culpa caiu no comando.
   // Só conta como "via Bash" o comando que ESCREVE no plano.
-  const P = 'D:/r/.worktrees/w/docs/superpowers/plans/2026-11-11-x.md';
+  for (const pasta of ['docs/superpowers/plans', 'docs/plans']) {
+  const P = `D:/r/.worktrees/w/${pasta}/2026-11-11-x.md`;
   const escreve = c => comandoEscrevePlano(c);
   assert.strictEqual(escreve(`sed -i 's/- \\[ \\]/- [x]/' ${P}`), true);
   assert.strictEqual(escreve(`perl -pi -e 's/x/y/' ${P}`), true);
@@ -56,6 +57,7 @@ try {
   assert.strictEqual(escreve(`git add ${P} && git commit -m "tick"`), false);
   assert.strictEqual(escreve(`grep -c '^- \\[x\\]' ${P}`), false);
   assert.strictEqual(escreve(`git worktree remove --force .worktrees/w`), false);
+  }
   // Origem "leitura" (Bash que só cita): contagem igual mantém o aviso; mudou
   // sem escrita vista (Edit fora do hook, git merge): não é culpa do Bash.
   assert.strictEqual(viaBashNovo({ ...pr(3, 10), viaBash: true }, pr(3, 10), 'leitura'), true);
