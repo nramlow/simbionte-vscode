@@ -21,9 +21,9 @@ const { resolverProjeto, lerProjeto } = require('../store.js');
 
 // [pasta, o hook deve reconhecer o plano?]
 const casos = [
+  ['docs/other/plans', false],
   ['docs/superpowers/plans', true],
   ['docs/plans', true],
-  ['docs/other/plans', false],
 ];
 
 try {

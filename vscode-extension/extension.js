@@ -436,7 +436,7 @@ function lerUrlProjeto(projectId) {
 }
 
 // Sincronização entre máquinas: o progresso do plano já sincroniza sozinho
-// via git (docs/superpowers/plans/*.md é versionado) — o que falta é o
+// via git (docs/plans/*.md é versionado; docs/superpowers/plans/ é a pasta antiga) — o que falta é o
 // CACHE em ~/.claude/simbionte/*.json, que só é atualizado quando o hook
 // dispara. Um "git pull" sozinho nunca re-dispara o hook, então o painel
 // ficava preso no estado de antes do pull. Aqui, só pro projeto em foco

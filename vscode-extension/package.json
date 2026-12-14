@@ -30,8 +30,7 @@
     "agent",
     "hooks",
     "progress",
-    "plans",
-    "superpowers"
+    "plans"
   ],
   "activationEvents": [
     "onStartupFinished"

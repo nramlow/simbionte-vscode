@@ -10,7 +10,7 @@ const { resolverProjeto, resolverProjetoAtivo, atualizarProgresso, registrarAtiv
 
 function extrairPlanoDoComandoBash(comando) {
   if (!comando) return null;
-  const match = comando.match(/[^\s"'`]*docs[\\/]superpowers[\\/]plans[\\/][^\s"'`]*\.md/i);
+  const match = comando.match(/[^\s"'`]*docs[\\/](?:superpowers[\\/])?plans[\\/][^\s"'`]*\.md/i);
   return match ? match[0] : null;
 }
 

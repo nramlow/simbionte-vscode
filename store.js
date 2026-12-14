@@ -77,7 +77,7 @@ function encontrarSubProjeto(caminho, raiz) {
 }
 
 // Achado 2026-09-02: repo com 1 módulo só (ex. addons/<modulo>/__manifest__.py)
-// e o plano em docs/superpowers/plans/ (fora de addons/) virava DOIS ids no
+// e o plano em docs/plans/ (ou docs/superpowers/plans/, pasta antiga) (fora de addons/) virava DOIS ids no
 // Simbionte — o do módulo (toda a atividade de código, progress:null porque
 // o plano nunca resolve pra dentro de addons/) e o da raiz (só as edições do
 // plano, progress certo, quase nenhuma atividade) — dois cards desconectados
@@ -212,11 +212,11 @@ function viaBashNovo(anterior, progress, origem) {
   return anterior.completed !== progress.completed ? true : !!anterior.viaBash;
 }
 
-// O comando Bash ESCREVE num plano (docs/superpowers/plans/*.md)? Edição
+// O comando Bash ESCREVE num plano (docs/plans/*.md; docs/superpowers/plans/ é a pasta antiga)? Edição
 // in-place (sed -i, perl -pi), redirecionamento pro plano (> / >>),
 // Set-Content/Add-Content/Out-File/tee, writeFile/write_text. Só citar o
 // caminho (git add, cat, grep, heredoc pra outro arquivo) não conta.
-const PLANO_RE = String.raw`[^\s"'|;&<>]*docs[\\/]superpowers[\\/]plans[\\/][^\s"'|;&<>]*\.md`;
+const PLANO_RE = String.raw`[^\s"'|;&<>]*docs[\\/](?:superpowers[\\/])?plans[\\/][^\s"'|;&<>]*\.md`;
 const ESCRITA_PLANO = [
   new RegExp(String.raw`\bsed\b[^|;&\n]*\s-i\b[^|;&\n]*` + PLANO_RE),
   new RegExp(String.raw`\bperl\b[^|;&\n]*\s-p?i\b[^|;&\n]*` + PLANO_RE),
@@ -243,7 +243,7 @@ function atualizarProgresso(projectId, projectName, progress, projectPath, orige
 // o hook disparar de novo — cobre o caso de "git pull" trazer o plano
 // fechado de outra máquina sem nenhuma edição local).
 function progressoDoPlano(file) {
-  if (!/docs[\\/]superpowers[\\/]plans[\\/].*\.md$/i.test(file)) return null;
+  if (!/docs[\\/](?:superpowers[\\/])?plans[\\/].*\.md$/i.test(file)) return null;
   let texto;
   try { texto = fs.readFileSync(file, 'utf8'); } catch (e) { return null; }
   const linhas = texto.match(/^- \[[ x]\].*$/gim) || [];
